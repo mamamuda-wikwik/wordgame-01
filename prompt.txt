@@ -1,0 +1,1 @@
+Build a word game people want to play for the make.fun competition 'Build a Word Game People Want to Play' — a complete, polished browser word game with a fresh twist, judged head-to-head on screenshots and text.
