@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOUNDALIKE — the homophone game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="shell">
+
+  <header class="masthead">
+    <div class="logo">SOUND<span>ALIKE</span></div>
+    <div class="tagline">the homophone game — type a word that <b>sounds the same</b>, spelled differently</div>
+  </header>
+
+  <!-- HOW TO PLAY -->
+  <section id="screen-howto" class="screen">
+    <h1>HOW TO PLAY</h1>
+    <ol class="rules">
+      <li><b>READ the word</b> — a big word appears, e.g. <span class="word-chip">KNIGHT</span></li>
+      <li><b>TYPE a word that sounds the same</b> but is spelled differently — <span class="word-chip">NIGHT</span></li>
+      <li><b>PRESS ENTER</b> — correct answers score points, build your streak and add +3 seconds</li>
+    </ol>
+    <div class="example">
+      <div class="example-row"><span class="label">PROMPT</span><span class="big-word">KNIGHT</span><span class="arrow">→</span><span class="label">YOU TYPE</span><span class="big-word good">NIGHT</span><span class="points">+16</span></div>
+      <div class="example-note">SEA → SEE · TO → TWO · FLOUR → FLOWER · BARE → BEAR · WEEK → WEAK</div>
+    </div>
+    <div class="controls">
+      <div><b>KEYBOARD</b> — type the word, press <b>Enter</b> to submit</div>
+      <div><b>MOUSE</b> — Hint (−5 pts) reveals the first letter · Skip costs one heart</div>
+      <div><b>ROUND</b> — 75 seconds, 3 hearts · wrong answers break your streak and cost a heart</div>
+    </div>
+    <button id="start-button" class="big-button" type="button">▶ &nbsp;START ROUND</button>
+    <p class="fine">No sign-up, no network, no sound — just you, the words, and your ear.</p>
+  </section>
+
+  <!-- PLAYING -->
+  <section id="screen-playing" class="screen hidden">
+    <div class="hud">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="score-value" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">STREAK</span><span id="streak-value" class="hud-value">—</span></div>
+      <div class="hud-box"><span class="hud-label">TIME</span><span id="time-value" class="hud-value">75</span></div>
+      <div class="hud-box"><span class="hud-label">HEARTS</span><span id="hearts-value" class="hud-value">♥♥♥</span></div>
+    </div>
+    <div class="time-track"><div id="time-bar" class="time-bar"></div></div>
+
+    <div class="prompt-area">
+      <div class="prompt-label">TYPE A WORD THAT SOUNDS THE SAME</div>
+      <div id="prompt-word" class="prompt-word">KNIGHT</div>
+      <div class="prompt-sub">spelled differently — not the word itself</div>
+    </div>
+
+    <form id="guess-form" class="guess-form" autocomplete="off">
+      <input id="guess-input" type="text" placeholder="type your soundalike…" maxlength="20" autofocus>
+      <button type="submit" class="submit-button">ENTER ↵</button>
+    </form>
+    <div class="action-row">
+      <button id="hint-button" type="button">💡 Hint −5 pts</button>
+      <button id="skip-button" type="button">Skip −1 heart</button>
+      <button id="howto-button" type="button">How to play</button>
+    </div>
+    <div id="hint-line" class="hint-line"></div>
+    <div id="message" class="message"></div>
+
+    <div class="found-area">
+      <div class="found-head">WORDS FOUND · <span id="found-count">0</span></div>
+      <div id="found-list" class="found-list">No words yet — type your first soundalike!</div>
+    </div>
+  </section>
+
+  <!-- ROUND OVER -->
+  <section id="screen-over" class="screen hidden">
+    <h1 id="final-title">ROUND OVER</h1>
+    <div class="final-score-label">YOUR SCORE</div>
+    <div id="final-score" class="final-score">0</div>
+    <div class="final-stats">
+      <div class="final-stat"><span class="final-stat-label">WORDS FOUND</span><span id="final-words" class="final-stat-value">0</span></div>
+      <div class="final-stat"><span class="final-stat-label">BEST STREAK</span><span id="final-streak" class="final-stat-value">—</span></div>
+    </div>
+    <div id="final-list" class="final-list">No soundalikes found this round — try again!</div>
+    <button id="again-button" class="big-button" type="button">↻ &nbsp;PLAY AGAIN</button>
+    <p class="fine">Tip: long words score more, and a streak multiplies every answer.</p>
+  </section>
+
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
